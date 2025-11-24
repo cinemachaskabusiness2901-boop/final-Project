@@ -63,12 +63,19 @@ registerQuestionSocketHandlers(io);
 
 
 if (process.env.NODE_ENV !== "test") {
-  connectDB().then(() => {
+  connectDB().then((connected) => {
     server.listen(PORT, () => {
-      console.log("Server started on PORT:", PORT);
-      console.log("Cookie parser enabled");
-      console.log("Socket.IO enabled");
+      console.log("\n🚀 Server started on PORT:", PORT);
+      console.log("✅ Cookie parser enabled");
+      console.log("✅ Socket.IO enabled");
+      if (!connected) {
+        console.log("\n⚠️  WARNING: MongoDB not connected - server running but database operations will fail");
+        console.log("💡 Please start MongoDB and restart the server");
+      }
     });
+  }).catch((error) => {
+    console.error("\n❌ Failed to start server:", error.message);
+    process.exit(1);
   });
 }
 
